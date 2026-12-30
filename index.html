@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时空把脉：15分钟宜居生活圈时空体检与增补规划平台——以呈贡区彩云社区和春融社区为例</title>
+<link rel="stylesheet" href="assets/lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/lib/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<!-- ======== 引导页（序厅 · 可按 Esc 跳过） ======== -->
+<div id="intro">
+  <div class="intro-wrap">
+    <header class="intro-brand">
+      <div class="intro-logo">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+          <circle cx="12" cy="12" r="5.2" stroke="currentColor" stroke-width="1.6" opacity=".8"/>
+          <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
+          <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="intro-brand-txt">
+        <strong>彩云天平</strong>
+        <span>时空引擎 · 15 分钟宜居生活圈智能体检与规划平台</span>
+      </div>
+    </header>
+
+    <h1 class="intro-title">同一个 15 分钟，<em>两种生活</em></h1>
+
+    <div class="intro-rings">
+      <div class="ring-fig">
+        <svg viewBox="0 0 150 150" aria-hidden="true">
+          <circle cx="75" cy="75" r="68" class="r-out"/>
+          <circle cx="75" cy="75" r="51" class="r-in"/>
+          <circle cx="75" cy="75" r="3.2" class="r-dot"/>
+        </svg>
+      </div>
+      <div class="ring-legend">
+        <div class="rg"><i class="rg-i rg-b"></i><div><b>标准步速 80 m/min</b><span>15 分钟 · 生活半径 1200 m</span></div></div>
+        <div class="rg"><i class="rg-i rg-o"></i><div><b>适老步速 60 m/min</b><span>15 分钟 · 生活半径 900 m</span></div></div>
+        <div class="rg-note">同样的 15 分钟，生活半径相差 <b>25%</b></div>
+      </div>
+    </div>
+
+    <p class="intro-slogan">15 分钟不只是距离，更是<b>公平</b>——让青年和老人，走得一样<b>从容</b>。</p>
+
+    <div class="intro-why">
+      <div class="iw-item"><b>政策面</b><span>国家全面推进"一刻钟便民生活圈"建设，社区正成为城市存量更新的基本单元。</span></div>
+      <div class="iw-item"><b>问题面</b><span>新城社区设施总量看似充足，但不同人群的真实体验被"平均数"掩盖。</span></div>
+      <div class="iw-item"><b>切入点</b><span>老年人步速只有标准成人的 75%——同样的 15 分钟，生活的半径完全不同。</span></div>
+    </div>
+
+    <div class="intro-stats" id="introStats"></div>
+
+    <div class="intro-feats" id="introFeats"></div>
+
+    <div class="intro-actions">
+      <button class="intro-enter" id="introEnter">进入平台<i>→</i></button>
+      <span class="intro-skip">按 Esc 跳过引导 · 也可点击上方功能卡直达对应板块</span>
+    </div>
+    <p class="intro-foot">时空把脉：15 分钟宜居生活圈时空体检与增补规划平台——以呈贡区彩云社区和春融社区为例</p>
+  </div>
+</div>
+
+<!-- ======== 顶栏 ======== -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+        <circle cx="12" cy="12" r="5.2" stroke="currentColor" stroke-width="1.6" opacity=".8"/>
+        <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
+        <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-txt">
+      <strong>彩云天平</strong>
+      <span>时空引擎 · 15 分钟宜居生活圈智能体检与规划平台</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="env-tag"><i></i>本地演示版 v0.2</span>
+    <button class="btn btn-ghost" id="btnHistory">体检历史</button>
+    <button class="btn btn-ghost" id="btnDataInfo">数据说明</button>
+  </div>
+</header>
+
+<!-- ======== 标题区 ======== -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>时空把脉：15 分钟宜居生活圈时空体检与增补规划平台——以呈贡区彩云社区和春融社区为例<span class="dot"></span></h1>
+    <p class="slogan">15 分钟不只是距离，更是公平——让青年和老人，走得一样从容。</p>
+    <p class="meta">
+      中心 <b>102.8245°E, 24.8804°N</b>
+      <span class="sep"></span>标准步速 <b>80 m/min</b>
+      <span class="sep"></span>适老步速 <b>60 m/min</b>
+      <span class="sep"></span>等时圈 <b>15 min</b>
+      <span class="sep"></span>居住起点 <b>20</b> 个 / 组团 <b>6</b> 个
+    </p>
+    <div class="chips" id="layerChips">
+      <button class="chip" data-layer="roads"><i class="sq" style="--c:#B9C6D6"></i>路网</button>
+      <button class="chip is-on" data-layer="facilities"><i class="sq" style="--c:#1F5FE0"></i>设施点位</button>
+      <button class="chip is-on" data-layer="iso"><i class="sq" style="--c:#22C55E"></i>当前圈层</button>
+      <button class="chip" data-layer="isoAll"><i class="sq" style="--c:#93B4F5"></i>全部圈层</button>
+      <button class="chip is-on" data-layer="areas"><i class="sq" style="--c:#F59E0B"></i>小区组团边界</button>
+      <button class="chip is-on" data-layer="walkRange"><i class="sq" style="--c:#F97316"></i>步行范围边界</button>
+      <button class="chip" data-layer="buildings"><i class="sq" style="--c:#94A3B8"></i>建筑</button>
+      <span class="chip-static"><i class="pulse"></i>时空引擎已就绪</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="seg" role="group" aria-label="人群视角">
+      <button class="seg-btn is-on" data-mode="std">标准成人</button>
+      <button class="seg-btn" data-mode="elder">适老视角</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="btnExportImg">导出图片</button>
+      <div class="btn-split" id="repSplit">
+        <button class="btn btn-split-btn" id="btnExportRep" aria-haspopup="true" aria-expanded="false">
+          导出报告<i class="caret"></i>
+        </button>
+        <div class="rep-menu" id="repMenu" role="menu">
+          <button class="rep-mi" data-scope="all" role="menuitem">
+            <b>总体综合报告<i>20 个小区</i></b>
+            <span>全区态势 · 20 小区得分分布 · 6 组团汇总 · 设施结构 · 均等性</span>
+          </button>
+          <button class="rep-mi" data-scope="one" role="menuitem">
+            <b>单点详情报告<i>当前定位小区</i></b>
+            <span>五维得分 · 六小类配置 · 步行可达 · 针对性建议</span>
+          </button>
+          <div class="rep-menu-tip" id="repTip"></div>
+        </div>
+      </div>
+      <button class="btn" id="btnCmp">社区对比</button>
+      <button class="btn btn-primary" id="btnAI">规划助手</button>
+      <button class="btn" id="btnDemo">演示模式</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 指标卡 ======== -->
+<div class="kpi-tools">
+  <span class="kpi-tools-tip">点卡片看算法 · 说明浮于地图上方，不改变布局 · 点击其他区域或按 Esc 收起</span>
+</div>
+<section class="kpi" id="kpi"></section>
+
+<!-- ======== 主舞台 ======== -->
+<main class="stage">
+  <div class="map-card">
+    <div id="map"></div>
+
+    <!-- 三维场景（MapLibre GL，与二维地图互斥切换） -->
+    <div id="map3d"><div class="m3-veil" id="map3dVeil">正在构建三维场景…</div><div class="m3-dim-card" id="m3DimCard"></div></div>
+
+    <!-- 定位与步行分析面板 -->
+    <div class="loc-panel" id="locPanel">
+      <div class="lp-head" id="lpHead">
+        <span>定位与步行分析</span>
+        <button class="lp-fold" id="lpFold" aria-expanded="true" title="收起 / 展开">–</button>
+      </div>
+      <div class="lp-body" id="lpBody">
+        <div class="lp-sect"><em>1</em>选择中心点</div>
+        <select class="lp-select" id="lpSample"></select>
+        <select class="lp-select" id="lpCs" title="坐标所属坐标系">
+          <option value="gcj">GCJ-02（高德 / 腾讯）</option>
+          <option value="wgs">WGS-84（GPS / 设备）</option>
+          <option value="bd">BD-09（百度）</option>
+        </select>
+        <div class="lp-info" id="lpCenter">当前中心：—</div>
+
+        <div class="lp-sect"><em>2</em>分析参数</div>
+        <div class="lp-lab">步行范围 <b id="lpTVal">15</b> 分钟</div>
+        <input type="range" class="lp-range" id="lpTime" min="0" max="15" step="1" value="15" />
+        <div class="lp-scale"><span>0</span><span>5</span><span>10</span><span>15 min</span></div>
+        <div class="lp-lab">网格精度
+          <select class="lp-select lp-inline" id="lpGridSize">
+            <option value="500">500 m</option>
+            <option value="300">300 m</option>
+            <option value="200">200 m</option>
+            <option value="150" selected>150 m</option>
+            <option value="100">100 m</option>
+            <option value="50">50 m（最精细）</option>
+          </select>
+        </div>
+        <div class="lp-lab">网格策略
+          <select class="lp-select lp-inline" id="lpStrategy">
+            <option value="fine" selected>精细网格（逐格评估）</option>
+            <option value="idw">分级网格＋IDW（省配额）</option>
+          </select>
+        </div>
+        <div class="lp-lab">可达口径
+          <select class="lp-select lp-inline" id="lpNet">
+            <option value="net" selected>真实路网（Dijkstra）</option>
+            <option value="dist">距离近似（绕行 1.35）</option>
+          </select>
+        </div>
+        <div class="lp-lab">着色图层
+          <select class="lp-select lp-inline" id="lpShade">
+            <option value="access" selected>设施可达性热力</option>
+            <option value="time">步行时间衰减</option>
+          </select>
+        </div>
+        <div class="lp-lab">体检类别
+          <select class="lp-select lp-inline" id="lpCat"></select>
+        </div>
+        <div class="lp-row">
+          <button class="lp-btn lp-primary lp-wide" id="lpRun">开始体检</button>
+        </div>
+        <div class="lp-note" id="lpNote">数值越低越精细 · 口径详见「口径说明」</div>
+        <div class="lp-legend" id="lpLegend"></div>
+
+        <div class="lp-sect"><em>3</em>体检报告<button class="lp-mini" id="lpDoc">口径说明</button></div>
+        <div class="lp-report" id="lpReport">
+          <div class="lp-rep-empty">设定中心点后点击「开始体检」<br>生成网格体检报告</div>
+        </div>
+
+        <div class="lp-sect"><em>4</em>设施检索<span class="lp-sub">原始 POI · 直线口径</span></div>
+        <div class="lp-row">
+          <select class="lp-select lp-inline" id="lpPoiR">
+            <option value="500">500 m</option>
+            <option value="1000" selected>1000 m</option>
+            <option value="1500">1500 m</option>
+            <option value="2000">2000 m</option>
+          </select>
+          <button class="lp-btn" id="lpPoiGo">检索</button>
+        </div>
+        <div class="lp-poi-cnts" id="lpPoiCnts"></div>
+        <div class="lp-poi-note" id="lpPoiNote"></div>
+        <div class="lp-poi-list" id="lpPoiList"></div>
+
+        <div class="lp-sect"><em>5</em>最近设施查询<span class="lp-sub">路网口径 · 最近 3 个</span></div>
+        <select class="lp-select" id="lpNbOrigin" title="选择小区"></select>
+        <select class="lp-select lp-inline" id="lpNbCls" title="选择设施类别"></select>
+        <div class="lp-nb-result" id="lpNbResult">
+          <div class="lp-rep-empty">选择小区和设施类别<br>自动查询路网最近的 3 个设施</div>
+        </div>
+
+        <div class="lp-sect"><em>6</em>方案沙盘<button class="lp-mini" id="lpSbDoc">怎么用</button></div>
+        <!-- 适老需求诊断：人 → 需求 → 缺口，补点前先看这一块 -->
+        <div id="lpDemand"></div>
+        <div class="lp-row">
+          <select class="lp-select lp-grid-sel" id="lpSbCls"></select>
+          <button class="lp-btn" id="lpSbAdd">＋补建选点</button>
+        </div>
+        <div class="lp-row">
+          <button class="lp-btn lp-wide" id="lpSbOff">✕ 停用设施（点图选取，同点再点恢复）</button>
+        </div>
+        <div class="lp-row">
+          <button class="lp-btn" id="lpSbMove" style="flex:1">⇄ 调整位置</button>
+          <button class="lp-btn" id="lpSbFunc" style="flex:1">＋ 功能叠加</button>
+        </div>
+        <div class="lp-sb-legend">
+          <span><i class="lg-dot"></i>原有设施</span>
+          <span><i class="lg-pin add"></i>＋补建（类别色）</span>
+          <span><i class="lg-pin mv"></i>⇄调整</span>
+          <span><i class="lg-ring"></i>＋叠加</span>
+          <span><i class="lg-off"></i>✕停用</span>
+          <span><i class="lg-rec"></i>推荐补点（类别色）</span>
+        </div>
+        <div id="lpSbList"></div>
+        <div id="lpSbCompare">
+          <div class="lp-sb-empty">补建或停用设施后，这里实时给出<br>20 个小区的公平性前后对比</div>
+        </div>
+        <div class="lp-row" style="margin-top:6px">
+          <button class="lp-btn lp-primary lp-wide" id="lpSbOpt">◎ 推荐补点位置（含可落地性评分）</button>
+        </div>
+        <div id="lpSbOptList"></div>
+
+        <div class="lp-sect"><em>7</em>分时可达<span class="lp-sub">营业时段 · 昼夜落差</span></div>
+        <div class="lp-row">
+          <button class="lp-btn" id="lpTimePlay" style="flex:1">▶ 播放一天</button>
+          <button class="lp-btn is-on" id="lpTimeOff" title="恢复全天口径（不按时段过滤）">全天</button>
+        </div>
+        <div class="lp-time-slider">
+          <input type="range" id="lpTimeR" min="0" max="23" step="1" value="12">
+          <b id="lpTimeVal">12:00</b>
+        </div>
+        <div id="lpTimeBody">
+          <div class="lp-rep-empty">拖动时间轴或点「播放一天」<br>看「此刻」仍可达的设施数</div>
+        </div>
+        <div class="lp-note" id="lpTimeNote"></div>
+      </div>
+    </div>
+
+    <!-- 底图切换 -->
+    <div class="basemap">
+      <span class="basemap-label">底图</span>
+      <button class="bm-btn is-on" data-bm="vec">矢量</button>
+      <button class="bm-btn" data-bm="sat">卫星</button>
+      <button class="bm-btn" data-bm="dark">深色</button>
+      <button class="bm-btn bm-3d" data-bm="3d"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.8 14 5v6L8 14.2 2 11V5z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>三维</button>
+      <span class="bm-sep"></span>
+      <button class="bm-btn" id="btnFit" title="回到研究区全景">复位</button>
+    </div>
+
+    <!-- 三维视角控制 -->
+    <div class="m3-hud" id="m3Hud">
+      <div class="m3-title">
+        <span>三维视图</span>
+        <em>俯仰 <b id="m3PitchVal">40°</b></em>
+      </div>
+      <div class="m3-row">
+        <span class="m3-lab">视角</span>
+        <button class="m3-btn" data-m3pitch="70">低角</button>
+        <button class="m3-btn is-on" data-m3pitch="40">40°</button>
+        <button class="m3-btn" data-m3pitch="0">俯视</button>
+      </div>
+      <div class="m3-row">
+        <span class="m3-lab">旋转</span>
+        <button class="m3-btn" id="m3Ccw" title="逆时针旋转">⟲</button>
+        <button class="m3-btn" id="m3Cw" title="顺时针旋转">⟳</button>
+        <button class="m3-btn" id="m3Spin">环视</button>
+      </div>
+      <div class="m3-row m3-row-wrap">
+        <span class="m3-lab">图层</span>
+        <button class="m3-btn is-on" id="m3Bld" title="建筑白模，274 个面全部出模（含惠景园、中交·锦澜府补建楼栋）">建筑白模</button>
+        <button class="m3-btn is-on" id="m3Rings">立体圈层</button>
+        <button class="m3-btn is-on" id="m3Bar" title="点选小区后，在该小区上方显示五维得分柱（碧→青→蓝渐变，柱高=得分）">五维得分</button>
+        <button class="m3-btn" id="m3All" title="20 个小区综合得分对比：同一色带按得分深浅，柱高区分高低">全区对比</button>
+      </div>
+      <div class="m3-bar-legend" id="m3BarLegend" style="display:none">
+        <span><i style="background:#34D399"></i>0 分</span>
+        <span><i style="background:#22D3EE"></i>50 分</span>
+        <span><i style="background:#1E5FBF"></i>100 分</span>
+        <span class="m3-bl-note">碧 → 青 → 蓝 · 越蓝越高 · <i style="background:#F59E0B;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px"></i> 金柱 = 最强维度</span>
+      </div>
+      <div class="m3-row m3-row-end">
+        <button class="m3-btn m3-wide" id="m3Fit">回到研究区全景</button>
+      </div>
+      <div class="m3-hint">初始只显示建筑白模 · 点小区圆点/名称显示该小区五维得分 · 右键拖动或 Ctrl+左键拖动旋转 · 方向键 ←→ 旋转 ↑↓ 俯仰 · 滚轮缩放 · 建筑高度为示意值</div>
+    </div>
+
+    <!-- 聚焦卡片已移除：分析内容统一整合进点选弹窗 -->
+
+    <!-- 图例 -->
+    <div class="legend" id="legend">
+      <div class="legend-head" id="legendHead">
+        <span>设施图例</span>
+        <span class="legend-tools">
+          <button class="legend-all" id="legendAll">全部显示</button>
+          <button class="legend-fold" id="legendFold" title="收起 / 展开图例" aria-expanded="true">–</button>
+        </span>
+      </div>
+      <div class="legend-body" id="legendBody"></div>
+      <div class="legend-foot">点击类别可单独筛选 · 点为设施点位，色块为 5/10/15 分钟等时圈</div>
+    </div>
+
+    <div class="map-attr">底图 © 高德地图（仅演示用途） · 边界与设施数据来自本项目空间分析成果</div>
+  </div>
+
+  <!-- ======== 右侧面板 ======== -->
+  <aside class="panel">
+    <nav class="tabs" id="tabs">
+      <button class="tab is-on" data-tab="overview">总览</button>
+      <button class="tab" data-tab="supply">设施结构</button>
+      <button class="tab" data-tab="equity">均等性</button>
+      <button class="tab" data-tab="walk">步行可达</button>
+      <button class="tab" data-tab="plan">短板与规划</button>
+    </nav>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+</main>
+
+<!-- 通用说明弹窗（口径说明 / 体检历史 / 数据说明 / 规划助手） -->
+<div class="lp-modal" id="lpModal">
+  <div class="lp-modal-card">
+    <div class="lp-modal-head"><span id="lpModalTitle">说明</span><button id="lpModalClose">关闭</button></div>
+    <div class="lp-modal-body" id="lpModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/lib/leaflet/leaflet.js"></script>
+<script src="assets/lib/maplibre/maplibre-gl.js"></script>
+<script src="data/bundle.js"></script>
+<script src="assets/js/gcj.js"></script>
+<script src="assets/js/map3d.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/locate.js"></script>
+</body>
+</html>
