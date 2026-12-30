@@ -1449,45 +1449,51 @@ path.lp-sb-func{animation:lpPulseFunc 1.8s ease-in-out infinite}
   color:#fff;font-size:10px;font-weight:700}
 .lp-sb-opt i{font-style:normal}
 
-/* 补点弹窗（动态说明） */
-.lp-sb-pop{font-size:11px;line-height:1.5;color:var(--ink-2);padding:2px 2px 0}
+/* 补点弹窗（动态说明）——紧凑尺寸：260 px 宽、内容超高才滚动 */
+.lp-sb-pop{font-size:10.5px;line-height:1.45;color:var(--ink-2);padding:2px 3px 0}
 .lp-sb-pop .h{display:flex;align-items:center;gap:6px}
 .lp-sb-pop .h i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
-.lp-sb-pop .h b{font-size:13px;color:var(--ink)}
+.lp-sb-pop .h b{font-size:12.5px;color:var(--ink)}
 .lp-sb-pop .maj{font-size:9px;font-weight:600;padding:1px 6px;border-radius:5px}
 .lp-sb-pop .maj.ms{color:#0B7A57;background:#E4F6EF}
 .lp-sb-pop .maj.xf{color:#B4232A;background:#FDECEC}
-.lp-sb-pop .t{margin-top:4px;font-size:10.5px;color:var(--ink-3)}
+.lp-sb-pop .t{margin-top:3px;font-size:9px;line-height:1.4;color:var(--ink-3)}
 .lp-sb-pop .kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
 .lp-sb-pop .kpi>div{background:#F7FAFE;border-radius:6px;padding:5px 7px}
 .lp-sb-pop .kpi span{display:block;font-size:9.5px;color:var(--ink-4)}
 .lp-sb-pop .kpi b{font-size:12.5px;font-variant-numeric:tabular-nums}
 .lp-sb-pop .kpi b.ok{color:var(--blue)}
-.lp-sb-pop .a{margin-top:7px;font-size:10.5px;color:var(--ink-3)}
+.lp-sb-pop .a{margin-top:4px;font-size:9px;line-height:1.42;color:var(--ink-3)}
 .lp-sb-pop .a b{color:var(--ink)}
-.lp-sb-pop .btns{display:flex;gap:6px;margin-top:8px}
-.lp-sb-pop .btn{flex:1;height:24px;border:1px solid var(--line);border-radius:6px;background:#fff;
-  color:var(--ink-2);font-size:10.5px;cursor:pointer}
+.lp-sb-pop .a span{font-size:8.5px}
+.lp-sb-pop .btns{display:flex;gap:6px;margin-top:6px}
+.lp-sb-pop .btn{flex:1;height:22px;border:1px solid var(--line);border-radius:6px;background:#fff;
+  color:var(--ink-2);font-size:10px;cursor:pointer}
 .lp-sb-pop .btn:hover{background:#F5F9FE}
 .lp-sb-pop .btn.ok{background:var(--blue);border-color:var(--blue);color:#fff}
 .lp-sb-pop .btn.ok:hover{background:#1A4FD0}
 /* 可落地性指数（弹窗内）：总分 + 六因子明细，每项都给判据，读者可自行验算 */
-.lp-rec-pop .leaflet-popup-content{width:296px !important}
-.lp-sb-pop .lc{margin-top:7px;border:1px solid #E4EDF9;border-radius:8px;background:#FAFCFF;padding:7px 8px 8px}
+/* 弹窗随视口等比缩放：--pop-s 由 app.js 按窗口尺寸写入，zoom 让整块（字号/间距/宽度/高度）同比例收缩 */
+.lp-rec-pop .leaflet-popup-content{width:260px !important;zoom:var(--pop-s,1);max-height:min(66vh,460px);overflow-y:auto;
+  scrollbar-width:thin;overscroll-behavior:contain}
+.lp-rec-pop .leaflet-popup-content::-webkit-scrollbar{width:5px}
+.lp-rec-pop .leaflet-popup-content::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px}
+.lp-rec-pop .lp-sb-pop .btns{position:sticky;bottom:0;background:#fff;padding:5px 0 4px;margin-top:5px;border-top:1px solid #EEF3FA}
+.lp-sb-pop .lc{margin-top:4px;border:1px solid #E4EDF9;border-radius:7px;background:#FAFCFF;padding:4px 7px 5px}
 .lp-sb-pop .lc-hd{display:flex;align-items:baseline;gap:5px}
-.lp-sb-pop .lc-hd>span{font-size:10px;font-weight:600;color:var(--ink-3)}
-.lp-sb-pop .lc-hd>b{font-size:19px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
-.lp-sb-pop .lc-hd>b em{font-style:normal;font-size:9.5px;color:var(--ink-4);margin-left:1px;font-weight:400}
-.lp-sb-pop .lc-hd>i{margin-left:auto;font-style:normal;font-size:9px;font-weight:600;padding:1.5px 6px;border-radius:5px}
-.lp-sb-pop .lc-r{margin-top:6px}
-.lp-sb-pop .lc-r .ln{display:grid;grid-template-columns:46px 1fr 44px;align-items:center;gap:6px}
-.lp-sb-pop .lc-r .ln>span{font-size:9.5px;color:var(--ink-3);white-space:nowrap}
-.lp-sb-pop .lc-r .ln>.bar{display:block;height:5px;border-radius:3px;background:#E8EFF8;overflow:hidden}
+.lp-sb-pop .lc-hd>span{font-size:9.5px;font-weight:600;color:var(--ink-3)}
+.lp-sb-pop .lc-hd>b{font-size:17px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.lp-sb-pop .lc-hd>b em{font-style:normal;font-size:9px;color:var(--ink-4);margin-left:1px;font-weight:400}
+.lp-sb-pop .lc-hd>i{margin-left:auto;font-style:normal;font-size:8.5px;font-weight:600;padding:1px 5px;border-radius:5px}
+.lp-sb-pop .lc-r{margin-top:4px}
+.lp-sb-pop .lc-r .ln{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:5px}
+.lp-sb-pop .lc-r .ln>span{font-size:9px;color:var(--ink-3);white-space:nowrap}
+.lp-sb-pop .lc-r .ln>.bar{display:block;height:4px;border-radius:3px;background:#E8EFF8;overflow:hidden}
 .lp-sb-pop .lc-r .ln>.bar>b{display:block;height:100%;border-radius:3px}
-.lp-sb-pop .lc-r .ln>em{font-style:normal;font-size:9.5px;text-align:right;font-variant-numeric:tabular-nums;
+.lp-sb-pop .lc-r .ln>em{font-style:normal;font-size:9px;text-align:right;font-variant-numeric:tabular-nums;
   color:var(--ink);font-weight:600}
-.lp-sb-pop .lc-r .ln>em i{font-style:normal;color:var(--ink-4);font-size:8.5px;font-weight:400}
-.lp-sb-pop .lc-r .why{font-size:8.5px;color:var(--ink-4);line-height:1.4;margin:1px 0 0 52px}
+.lp-sb-pop .lc-r .ln>em i{font-style:normal;color:var(--ink-4);font-size:8px;font-weight:400}
+.lp-sb-pop .lc-r .why{font-size:8px;color:var(--ink-4);line-height:1.35;margin:0 0 0 47px}
 /* 列表项里的可落地性小徽标 */
 .lp-rec-lc{font-style:normal;font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px;
   margin:0 1px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1567,11 +1573,11 @@ path.lp-sb-func{animation:lpPulseFunc 1.8s ease-in-out infinite}
 .pl-val-note b{color:var(--ink-2)}
 
 /* 推荐补点：服务对象与目标小区明细 */
-.lp-sb-pop .sv{margin:6px 0 8px;padding:6px 8px;background:#F3F7FB;border-radius:7px;font-size:9.5px;color:var(--ink-2);line-height:1.55}
-.lp-sb-pop .sv>b{display:block;color:var(--ink);font-size:10px;margin-bottom:3px}
+.lp-sb-pop .sv{margin:4px 0 5px;padding:4px 7px;background:#F3F7FB;border-radius:6px;font-size:8.5px;color:var(--ink-2);line-height:1.4}
+.lp-sb-pop .sv>b{display:block;color:var(--ink);font-size:9.5px;margin-bottom:2px}
 .lp-sb-pop .sv ul{margin:0;padding:0;list-style:none}
-.lp-sb-pop .sv li{padding:2px 0 2px 10px;position:relative}
-.lp-sb-pop .sv li::before{content:"";position:absolute;left:1px;top:7px;width:3px;height:3px;border-radius:50%;background:#94A3B8}
+.lp-sb-pop .sv li{padding:1px 0 1px 9px;position:relative}
+.lp-sb-pop .sv li::before{content:"";position:absolute;left:1px;top:6px;width:3px;height:3px;border-radius:50%;background:#94A3B8}
 .lp-sb-pop .sv li.more{color:var(--ink-4);padding-left:0}
 .lp-sb-pop .sv li.more::before{display:none}
 .lp-sb-pop .sv b{color:var(--blue)}

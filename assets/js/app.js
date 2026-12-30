@@ -2642,7 +2642,17 @@
 
   map.on('dblclick', fitStudy);
 
-  window.addEventListener('resize', function () { map.invalidateSize(); });
+  /* 推荐补点弹窗随视口等比缩放：以 1440x880 为基准，窗口变小则弹窗按比例收缩（CSS 变量 --pop-s，
+     作用在 .lp-rec-pop 的 zoom 上），大屏保持原尺寸，下限 0.78 倍以免字号过小。
+     浏览器整体缩放（Ctrl +/-）下视口 CSS 宽度同比变化，弹窗与页面一起缩放，相对占比不变。 */
+  function fitPopScale() {
+    var w = window.innerWidth || 1440, h = window.innerHeight || 880;
+    var s = Math.min(1, w / 1440, h / 880);
+    s = Math.max(0.78, s);
+    document.documentElement.style.setProperty('--pop-s', s.toFixed(3));
+  }
+  fitPopScale();
+  window.addEventListener('resize', function () { map.invalidateSize(); fitPopScale(); });
 
   /* 布局稳定后再量一次：首屏 flex 计算完成前 Leaflet 会读到偏大的容器高度，
      不修正的话二维视图刚打开就是拉伸的 */

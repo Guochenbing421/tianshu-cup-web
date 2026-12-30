@@ -4338,6 +4338,8 @@
       sbRecs = sbRecs.filter(function (x) { return x !== r; });
       drawRecMarkers(); renderRecList();
     });
+    /* 弹窗内可滚动：滚轮只滚内容，不传到底图触发缩放 */
+    d.addEventListener('wheel', function (ev) { ev.stopPropagation(); }, { passive: true });
     return d;
   }
 
